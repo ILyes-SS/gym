@@ -1,50 +1,50 @@
 "use client";
-import { useActionState, useState } from "react";
-import { signup, signUpFormState } from "../server-actions/actions";
+
+import { useActionState } from "react";
 import Link from "next/link";
+import { FormState, signup } from "../server-actions/actions";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Loader2 } from "lucide-react";
 
-export default function SignUpPage() {
-  const [email, setEmail] = useState("");
-  const [name, setName] = useState("");
-  const [password, setPassword] = useState("");
-  const [confirm, setConfirm] = useState<string>("");
-  const initialState: signUpFormState = { errors: {} };
+const initialState: FormState = { errors: {} };
 
+export default function SignUpPage() {
   const [state, formAction, isPending] = useActionState(signup, initialState);
 
   return (
-    <div className="max-w-md mx-auto mt-16 p-4 rounded-lg">
+    <div className="mx-auto mt-8 w-full max-w-md">
       <Card>
         <CardHeader className="text-center">
           <CardTitle className="text-xl">Create an account</CardTitle>
         </CardHeader>
         <CardContent>
           {state.errors.supabaseError && (
-            <p className="mb-2 text-red-500">{state.errors.supabaseError}</p>
+            <p className="mb-2 text-sm text-red-500">
+              {state.errors.supabaseError}
+            </p>
           )}
-          {state.errors.check && <p className="mb-2 ">{state.errors.check}</p>}
+          {state.success && (
+            <p className="mb-2 text-sm text-green-600">{state.success}</p>
+          )}
           <form action={formAction} className="space-y-3">
             <div>
-              <label htmlFor="name" className="block mb-1">
-                name
+              <label htmlFor="name" className="mb-1 block">
+                Name
               </label>
               <input
                 id="name"
                 type="text"
                 name="name"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                className="w-full p-2 border rounded"
+                required
+                className="w-full rounded border p-2"
               />
+              {state.errors.name && (
+                <p className="mt-1 text-sm text-red-500">{state.errors.name}</p>
+              )}
             </div>
             <div>
-              {state.errors.email && (
-                <p className="mb-2 text-red-500">{state.errors.email}</p>
-              )}
-              <label htmlFor="email" className="block mb-1">
+              <label htmlFor="email" className="mb-1 block">
                 Email
               </label>
               <input
@@ -52,16 +52,16 @@ export default function SignUpPage() {
                 type="email"
                 name="email"
                 required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                className="w-full p-2 border rounded"
+                className="w-full rounded border p-2"
               />
+              {state.errors.email && (
+                <p className="mt-1 text-sm text-red-500">
+                  {state.errors.email}
+                </p>
+              )}
             </div>
             <div>
-              {state.errors.password && (
-                <p className="mb-2 text-red-500">{state.errors.password}</p>
-              )}
-              <label htmlFor="password" className="block mb-1">
+              <label htmlFor="password" className="mb-1 block">
                 Password
               </label>
               <input
@@ -69,39 +69,43 @@ export default function SignUpPage() {
                 type="password"
                 name="password"
                 required
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                className="w-full p-2 border rounded"
+                className="w-full rounded border p-2"
               />
+              {state.errors.password && (
+                <p className="mt-1 text-sm text-red-500">
+                  {state.errors.password}
+                </p>
+              )}
             </div>
             <div>
-              {state.errors.confirm && (
-                <p className="mb-2 text-red-500">{state.errors.confirm}</p>
-              )}
-              <label htmlFor="password" className="block mb-1">
-                Confirm Password
+              <label htmlFor="confirm" className="mb-1 block">
+                Confirm password
               </label>
               <input
                 id="confirm"
                 type="password"
                 name="confirm"
                 required
-                value={confirm}
-                onChange={(e) => setConfirm(e.target.value)}
-                className="w-full p-2 border rounded"
+                className="w-full rounded border p-2"
               />
+              {state.errors.confirm && (
+                <p className="mt-1 text-sm text-red-500">
+                  {state.errors.confirm}
+                </p>
+              )}
             </div>
             <Button className="w-full cursor-pointer" disabled={isPending}>
-              {isPending ? <Loader2 className="animate-spin" /> : null}
+              {isPending && <Loader2 className="animate-spin" />}
               {isPending ? "Please wait" : "Sign up"}
             </Button>
           </form>
+          <div className="mt-4 text-sm">
+            Already have an account?{" "}
+            <Link href="/login" className="text-blue-500 hover:underline">
+              Log in
+            </Link>
+          </div>
         </CardContent>
-        <div className="flex ml-3 gap-2">
-          <Link href={"/login"} className="hover:underline text-blue-500">
-            Login
-          </Link>
-        </div>{" "}
       </Card>
     </div>
   );

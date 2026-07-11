@@ -1,22 +1,12 @@
-"use client";
-
-import { supabase } from "@/lib/supabase/client";
-import { useRouter } from "next/navigation";
+import { logout } from "@/app/(auth)/server-actions/actions";
+import { Button } from "@/components/ui/button";
 
 export default function LogoutButton() {
-  const router = useRouter();
-
-  const handleLogout = async () => {
-    await supabase.auth.signOut();
-    router.push("/login");
-  };
-
   return (
-    <button
-      onClick={handleLogout}
-      className="py-2 px-4 bg-red-600 text-white rounded hover:bg-red-700"
-    >
-      Log Out
-    </button>
+    <form action={logout}>
+      <Button type="submit" variant="outline" size="sm">
+        Log out
+      </Button>
+    </form>
   );
 }

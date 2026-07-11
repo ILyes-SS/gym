@@ -29,7 +29,7 @@ export default function ResetPasswordPage() {
       setMessage("confirm your password correctly");
       return;
     }
-    const { data, error } = await supabase.auth.updateUser({
+    const { error } = await supabase.auth.updateUser({
       password,
     });
 
@@ -44,7 +44,7 @@ export default function ResetPasswordPage() {
   };
 
   return (
-    <div className="max-w-md mx-auto mt-16 p-4 shadow-lg rounded-lg bg-white">
+    <div className="max-w-md mx-auto mt-16 p-4 shadow-lg rounded-lg bg-card">
       <h1 className="text-2xl font-bold mb-4">Reset Your Password</h1>
 
       {message && <p className="mb-4 text-red-600">{message}</p>}

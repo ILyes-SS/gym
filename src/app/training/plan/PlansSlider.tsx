@@ -1,38 +1,57 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { GOALS, type Goal } from "@/lib/types";
 
-const plans = [
-  { name: "muscle", img: "/images/muscle.png" },
-  { name: "stamina", img: "/images/stamina.png" },
-  { name: "strength", img: "/images/strength.png" },
-];
+const PLAN_IMAGES: Record<Goal, string> = {
+  muscle: "/images/muscle.png",
+  stamina: "/images/stamina.png",
+  strength: "/images/strength.png",
+};
 
 const PlansSlider = () => {
   const pathname = usePathname();
-  const splitPath = pathname.split("/");
-  const plan = splitPath[splitPath.length - 1];
-  const currentImg = plans.find((p) => p.name == plan)?.img;
+  const segments = pathname.split("/");
+  const current = segments[segments.length - 1];
 
   return (
-    <div>
-      <img src={currentImg} alt={plan} />
-      <div className="flex gap-5 mt-5 h-5">
-        {[1, 2, 3].map((_, index) => {
-          return (
-            <Link key={index} href={plans[index].name}>
-              {" "}
-              <div
-                className={
-                  "rounded-full h-3 w-3 bg-gray-500 " +
-                  (plans[index].name === plan ? "!bg-blue-600 px-3" : "")
-                }
-              ></div>{" "}
-            </Link>
-          );
-        })}
+    <div className="mb-8">
+      <div className="flex justify-center gap-2">
+        {GOALS.map((goal) => (
+          <Link
+            key={goal}
+            href={`/training/plan/${goal}`}
+            className={
+              "rounded-full px-4 py-1.5 text-sm capitalize transition-colors " +
+              (goal === current
+                ? "bg-primary text-primary-foreground"
+                : "bg-secondary text-secondary-foreground hover:bg-accent")
+            }
+          >
+            {goal}
+          </Link>
+        ))}
       </div>
+      {GOALS.map(
+        (goal) =>
+          goal === current && (
+            <div
+              key={goal}
+              className="relative mx-auto mt-4 aspect-[16/7] w-full max-w-2xl overflow-hidden rounded-xl"
+            >
+              <Image
+                src={PLAN_IMAGES[goal]}
+                alt={`${goal} plan`}
+                fill
+                sizes="(max-width: 768px) 100vw, 672px"
+                className="object-cover"
+                priority
+              />
+            </div>
+          )
+      )}
     </div>
   );
 };
