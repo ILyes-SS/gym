@@ -57,11 +57,11 @@ export default function PlanWeek({ slug, account }: { slug: PlanSlug; account: A
             <p className="max-w-md text-lg">{plan.summary}</p>
             <fieldset className="md:justify-self-end">
               <legend className="mb-2 font-medium">Your level</legend>
-              <div className="flex rounded-lg bg-background p-1 text-foreground">
+              <div className="flex max-w-md rounded-lg bg-background p-1 text-foreground">
                 {levels.map((l) => (
                   <label
                     key={l}
-                    className="flex h-11 flex-1 cursor-pointer items-center justify-center rounded-md px-3 text-[15px] font-medium capitalize has-checked:bg-foreground has-checked:text-background has-focus-visible:ring-3 has-focus-visible:ring-ring sm:px-4"
+                    className="flex h-11 flex-1 cursor-pointer items-center justify-center rounded-md px-1.5 text-[15px] font-medium capitalize min-[360px]:px-3 has-checked:bg-foreground has-checked:text-background has-focus-visible:ring-3 has-focus-visible:ring-ring sm:px-4"
                   >
                     <input
                       type="radio"

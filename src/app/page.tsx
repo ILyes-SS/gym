@@ -23,13 +23,13 @@ export default async function Home() {
               planField[plan.slug],
             )}
           >
-            <div className="shell grid gap-6 py-10 md:grid-cols-2 md:items-end md:py-14">
+            <div className="shell grid gap-6 py-10 md:grid-cols-[1.25fr_1fr] md:items-end md:gap-10 md:py-14">
               <div>
-                <h2 className="display flex items-center gap-3 text-5xl md:text-7xl">
+                <h2 className="display flex items-center gap-3 text-5xl lg:text-7xl">
                   {plan.name}
                   <ArrowRight
                     aria-hidden
-                    className="size-8 shrink-0 transition-transform group-hover:translate-x-2 md:size-12"
+                    className="size-8 shrink-0 transition-transform group-hover:translate-x-2 lg:size-12"
                   />
                 </h2>
                 <p className="mt-4 max-w-md text-lg">{plan.summary}</p>

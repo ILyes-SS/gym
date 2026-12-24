@@ -80,6 +80,9 @@
   --sidebar-ring: oklch(0.623 0.214 259.815);
 }
 
+/* Phones held sideways */
+@custom-variant short (@media (max-height: 30rem));
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
