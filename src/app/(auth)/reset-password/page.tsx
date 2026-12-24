@@ -1,84 +1,85 @@
-// app/reset-password/page.tsx
 "use client";
 
-import { useState, useEffect } from "react";
-import { supabase } from "@/lib/supabase/client";
+import { useEffect, useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { Button } from "@/components/ui/button";
+import { Field, FormMessage } from "@/components/ui/field";
+import { supabase } from "@/lib/supabase/client";
 
 export default function ResetPasswordPage() {
+  const router = useRouter();
   const [password, setPassword] = useState("");
   const [confirm, setConfirm] = useState("");
-
-  const [message, setMessage] = useState<string | null>(null);
-  const [isSessionValid, setIsSessionValid] = useState<boolean>(false);
-  const router = useRouter();
+  const [error, setError] = useState<string | null>(null);
+  const [mismatch, setMismatch] = useState(false);
+  const [pending, setPending] = useState(false);
+  const [updated, setUpdated] = useState(false);
+  const [link, setLink] = useState<"checking" | "valid" | "expired">(
+    supabase ? "checking" : "expired",
+  );
 
   useEffect(() => {
-    supabase.auth.getSession().then(({ data: { session } }) => {
-      if (!session) {
-        setMessage("Invalid or expired reset token.");
-      } else {
-        setIsSessionValid(true);
-      }
-    });
+    supabase?.auth
+      .getSession()
+      .then(({ data: { session } }) => setLink(session ? "valid" : "expired"));
   }, []);
 
-  const handleUpdatePassword = async (e: React.FormEvent) => {
+  const updatePassword = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (confirm !== password) {
-      setMessage("confirm your password correctly");
-      return;
-    }
-    const { data, error } = await supabase.auth.updateUser({
-      password,
-    });
+    if (!supabase) return;
+    setMismatch(confirm !== password);
+    if (confirm !== password) return;
 
-    if (error) {
-      setMessage(`Error: ${error.message}`);
-    } else {
-      setMessage("Password updated successfully. Redirecting to login...");
-      setTimeout(() => {
-        router.push("/login");
-      }, 2000);
-    }
+    setPending(true);
+    const { error } = await supabase.auth.updateUser({ password });
+    setPending(false);
+    setError(error?.message ?? null);
+    if (error) return;
+    setUpdated(true);
+    setTimeout(() => router.push("/"), 2000);
   };
 
   return (
-    <div className="max-w-md mx-auto mt-16 p-4 shadow-lg rounded-lg bg-white">
-      <h1 className="text-2xl font-bold mb-4">Reset Your Password</h1>
-
-      {message && <p className="mb-4 text-red-600">{message}</p>}
-
-      {isSessionValid && (
-        <form onSubmit={handleUpdatePassword} className="space-y-4">
-          <label className="block mb-1">
-            <span className="text-gray-700">New Password</span>
-            <input
-              type="password"
-              className="mt-1 block w-full border px-3 py-2 rounded"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              required
-            />
-          </label>
-          <label className="block mb-1">
-            <span className="text-gray-700">Confirm New Password</span>
-            <input
-              type="password"
-              className="mt-1 block w-full border px-3 py-2 rounded"
-              value={confirm}
-              onChange={(e) => setConfirm(e.target.value)}
-              required
-            />
-          </label>
-          <button
-            type="submit"
-            className="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700"
-          >
-            Update Password
-          </button>
+    <>
+      <h1 className="display text-4xl">Choose a new password</h1>
+      {link === "checking" && <p role="status">Checking your link…</p>}
+      {link === "expired" && (
+        <>
+          <FormMessage tone="error">This reset link is invalid or has expired.</FormMessage>
+          <Button asChild>
+            <Link href="/forgot-password">Send a new link</Link>
+          </Button>
+        </>
+      )}
+      {updated && <FormMessage tone="info">Password updated. Taking you home.</FormMessage>}
+      {link === "valid" && !updated && (
+        <form onSubmit={updatePassword} className="space-y-4">
+          {error && <FormMessage tone="error">{error}</FormMessage>}
+          <Field
+            id="password"
+            label="New password"
+            type="password"
+            autoComplete="new-password"
+            required
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+          />
+          <Field
+            id="confirm"
+            label="Confirm new password"
+            type="password"
+            autoComplete="new-password"
+            required
+            value={confirm}
+            onChange={(e) => setConfirm(e.target.value)}
+            error={mismatch ? "The passwords don’t match." : undefined}
+          />
+          <Button className="w-full cursor-pointer" disabled={pending}>
+            {pending ? "Saving" : "Save password"}
+          </Button>
         </form>
       )}
-    </div>
+    </>
   );
 }
