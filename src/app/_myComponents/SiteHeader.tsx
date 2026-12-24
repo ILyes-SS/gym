@@ -37,11 +37,11 @@ export default function SiteHeader() {
   };
 
   const item =
-    "flex h-11 items-center rounded-md px-3 text-[15px] font-medium hover:bg-muted";
+    "flex h-11 items-center whitespace-nowrap rounded-md px-2 text-[15px] font-medium hover:bg-muted sm:px-3";
 
   return (
-    <header className="sticky top-0 z-20 border-b bg-background">
-      <div className="shell flex h-16 items-center gap-1">
+    <header className="sticky top-0 z-20 border-b bg-background short:static">
+      <div className="shell flex h-16 items-center gap-1 short:h-14">
         <Link href="/" className="display mr-auto flex h-11 items-center text-2xl">
           Gym
         </Link>

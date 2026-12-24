@@ -92,21 +92,21 @@ export default function Workout({
 
   return (
     <>
-      <div className="shell max-w-3xl pt-8 pb-36 md:pt-12">
+      <div className="shell max-w-3xl pt-5 pb-36 md:pt-9">
         <p className="text-muted-foreground">
           <Link
             href={`/training/plan/${slug}`}
-            className="font-medium text-foreground underline underline-offset-4"
+            className="inline-block py-3 font-medium text-foreground underline underline-offset-4"
           >
             {plans[slug].name} plan
           </Link>
           , {weekdays[index]}
         </p>
-        <h1 className="display mt-3 text-5xl md:text-7xl">{session.name}</h1>
+        <h1 className="display text-5xl md:text-7xl">{session.name}</h1>
         <Barbell
           loaded={session.exercises.map((e) => isDone(e))}
           label={`${completed} of ${total} sets done`}
-          className="my-6 w-full"
+          className="my-6 w-full short:mx-auto short:w-3/5"
         />
         <p role="status" className="text-lg font-semibold tabular-nums">
           {finished
@@ -145,8 +145,11 @@ export default function Workout({
                     ))}
                   </div>
                   {exercise.weighted && (
-                    <label className="flex items-center gap-2 font-medium">
-                      <span className="sr-only">{exercise.name} weight in kilograms</span>
+                    <label className="flex w-full items-center gap-2 font-medium sm:w-auto">
+                      <span className="mr-auto sm:sr-only">
+                        <span className="sr-only">{exercise.name} </span>Weight
+                        <span className="sr-only"> in kilograms</span>
+                      </span>
                       <input
                         type="number"
                         inputMode="decimal"
@@ -160,7 +163,7 @@ export default function Workout({
                             weights: { ...state.weights, [exercise.name]: value },
                           }));
                         }}
-                        className="h-11 w-16 [appearance:textfield] rounded-md border border-input bg-card px-2 text-right text-lg tabular-nums outline-none [&::-webkit-inner-spin-button]:appearance-none focus-visible:ring-3 focus-visible:ring-ring"
+                        className="h-11 w-20 [appearance:textfield] rounded-md border border-input bg-card px-2 text-right text-lg tabular-nums outline-none [&::-webkit-inner-spin-button]:appearance-none focus-visible:ring-3 focus-visible:ring-ring"
                       />
                       kg
                     </label>
@@ -215,13 +218,13 @@ function RestTimer({
         over ? "bg-plate-green text-white" : "bg-foreground text-background",
       )}
     >
-      <div className="shell flex h-20 max-w-3xl items-center gap-2">
-        <p role="timer" className="display mr-auto text-3xl tabular-nums">
+      <div className="shell flex h-20 max-w-3xl items-center gap-1 sm:gap-2 short:h-16">
+        <p role="timer" className="display mr-auto whitespace-nowrap text-3xl tabular-nums">
           {over ? "Next set" : `${Math.floor(left / 60)}:${String(left % 60).padStart(2, "0")}`}
-          {!over && <span className="ml-3 text-base font-medium tracking-normal">rest</span>}
+          {!over && <span className="ml-3 hidden text-base font-medium tracking-normal min-[360px]:inline">rest</span>}
         </p>
         {!over && (
-          <Button size="lg" variant="ghost" className="hover:bg-white/15 hover:text-white" onClick={onExtend}>
+          <Button size="lg" variant="ghost" className="px-4 hover:bg-white/15 hover:text-white sm:px-6" onClick={onExtend}>
             +30 s
           </Button>
         )}

@@ -79,7 +79,7 @@ export default function SignUpPage() {
       </form>
       <p>
         Already have an account?{" "}
-        <Link href="/login" className="py-2 font-medium underline underline-offset-4">
+        <Link href="/login" className="inline-block py-2.5 font-medium underline underline-offset-4">
           Log in
         </Link>
       </p>

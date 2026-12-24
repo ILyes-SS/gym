@@ -46,11 +46,11 @@ export default function LoginPage() {
           {isPending ? "Logging in" : "Log in"}
         </Button>
       </form>
-      <p className="flex justify-between gap-4">
-        <Link href="/signup" className="py-2 font-medium underline underline-offset-4">
+      <p className="flex flex-wrap justify-between gap-x-4">
+        <Link href="/signup" className="py-2.5 font-medium underline underline-offset-4">
           Create an account
         </Link>
-        <Link href="/forgot-password" className="py-2 underline underline-offset-4">
+        <Link href="/forgot-password" className="py-2.5 underline underline-offset-4">
           Forgot password?
         </Link>
       </p>
