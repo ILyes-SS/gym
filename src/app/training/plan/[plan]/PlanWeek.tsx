@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { Check } from "lucide-react";
@@ -42,7 +43,7 @@ export default function PlanWeek({ slug, account }: { slug: PlanSlug; account: A
       <section className={cn("relative isolate overflow-hidden", planField[slug])}>
         <PlateDisc
           slug={slug}
-          className="absolute -top-20 -right-[8.5rem] -z-10 w-56 max-[359px]:hidden md:top-1/2 md:-right-[16%] lg:right-[4%] md:w-[min(38rem,46vw)] md:-translate-y-1/2"
+          className="absolute -top-20 -right-[8.5rem] -z-10 w-56 max-[359px]:hidden md:top-1/2 md:-right-[16%] lg:right-[4%] md:w-[min(30rem,46vw)] md:-translate-y-1/2"
         />
         <div className="shell py-8 md:py-12">
           <nav aria-label="Plans" className="-ml-3 flex">
@@ -151,6 +152,16 @@ export default function PlanWeek({ slug, account }: { slug: PlanSlug; account: A
               </Button>
             </div>
           </div>
+          {!session && (
+            <Image
+              src="/media/rest.jpg"
+              alt=""
+              width={1280}
+              height={720}
+              sizes="(min-width: 48rem) 45rem, 100vw"
+              className="rounded-xl"
+            />
+          )}
           {session && (
             <ol className="divide-y border-y">
               {session.exercises.map((exercise) => {

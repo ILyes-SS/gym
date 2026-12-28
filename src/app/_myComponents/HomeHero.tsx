@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { minutes, plans, weekdays, weekFor, isLevel, type Account } from "@/lib/plans";
 import { finishedThisWeek, useToday, useTraining } from "@/lib/training";
 import Barbell from "./Barbell";
+import HeroVideo from "./HeroVideo";
 
 export default function HomeHero({ account }: { account: Account | null }) {
   const training = useTraining();
@@ -75,13 +76,12 @@ function Hero({
   children: React.ReactNode;
 }) {
   return (
-    <section className="hero on-dark overflow-hidden pt-10 text-white md:pt-16">
-      <div className="shell grid gap-6 md:grid-cols-[1.3fr_1fr] md:items-end md:gap-12">
-        <h1 className="display text-[clamp(2.5rem,6.4vw,5rem)]">{title}</h1>
-        <div>
-          <p className="max-w-md text-lg text-white/80">{text}</p>
-          <div className="mt-6 flex flex-wrap gap-3">{children}</div>
-        </div>
+    <section className="hero on-dark relative isolate overflow-hidden pt-[60vw] text-white md:pt-16">
+      <HeroVideo />
+      <div className="shell">
+        <h1 className="display max-w-[12ch] text-[clamp(2.5rem,6.4vw,5rem)]">{title}</h1>
+        <p className="mt-5 max-w-sm text-lg text-white/80">{text}</p>
+        <div className="mt-6 flex flex-wrap gap-3">{children}</div>
       </div>
       <Barbell
         loaded={loaded}
