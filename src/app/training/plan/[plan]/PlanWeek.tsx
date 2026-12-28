@@ -1,8 +1,10 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { Check } from "lucide-react";
+import PlanPhoto from "@/app/_myComponents/PlanPhoto";
 import { planField } from "@/app/_myComponents/planStyles";
 import { Button } from "@/components/ui/button";
 import {
@@ -38,7 +40,8 @@ export default function PlanWeek({ slug, account }: { slug: PlanSlug; account: A
 
   return (
     <>
-      <section className={planField[slug]}>
+      <section className={cn("relative isolate overflow-hidden", planField[slug])}>
+        <PlanPhoto slug={slug} priority className="absolute inset-0 -z-10 size-full max-md:opacity-35" />
         <div className="shell py-8 md:py-12">
           <nav aria-label="Plans" className="-ml-3 flex">
             {planList.map((p) => (
@@ -53,9 +56,9 @@ export default function PlanWeek({ slug, account }: { slug: PlanSlug; account: A
             ))}
           </nav>
           <h1 className="display mt-6 text-[clamp(3rem,11vw,8rem)]">{plan.name}</h1>
-          <div className="mt-6 grid gap-6 md:grid-cols-2 md:items-end">
+          <div className="mt-6 space-y-6">
             <p className="max-w-md text-lg">{plan.summary}</p>
-            <fieldset className="md:justify-self-end">
+            <fieldset>
               <legend className="mb-2 font-medium">Your level</legend>
               <div className="flex max-w-md rounded-lg bg-background p-1 text-foreground">
                 {levels.map((l) => (
@@ -146,6 +149,16 @@ export default function PlanWeek({ slug, account }: { slug: PlanSlug; account: A
               </Button>
             </div>
           </div>
+          {!session && (
+            <Image
+              src="/media/rest.jpg"
+              alt=""
+              width={1600}
+              height={900}
+              sizes="(min-width: 48rem) 45rem, 100vw"
+              className="rounded-xl"
+            />
+          )}
           {session && (
             <ol className="divide-y border-y">
               {session.exercises.map((exercise) => {

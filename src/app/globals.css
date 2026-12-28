@@ -80,6 +80,16 @@
   --sidebar-ring: oklch(0.623 0.214 259.815);
 }
 
+/* Buttons that sit on a dark photo or video */
+.on-dark {
+  --primary: #ffffff;
+  --primary-foreground: #17181a;
+  --background: transparent;
+  --border: rgb(255 255 255 / 0.55);
+  --accent: rgb(255 255 255 / 0.18);
+  --accent-foreground: #ffffff;
+}
+
 /* Phones held sideways */
 @custom-variant short (@media (max-height: 30rem));
 

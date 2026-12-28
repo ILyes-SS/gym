@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { minutes, plans, weekdays, weekFor, isLevel, type Account } from "@/lib/plans";
 import { finishedThisWeek, useToday, useTraining } from "@/lib/training";
 import Barbell from "./Barbell";
+import HeroVideo from "./HeroVideo";
 
 export default function HomeHero({ account }: { account: Account | null }) {
   const training = useTraining();
@@ -75,11 +76,16 @@ function Hero({
   children: React.ReactNode;
 }) {
   return (
-    <section className="overflow-hidden pt-10 md:pt-16">
-      <div className="shell grid gap-6 md:grid-cols-[1.3fr_1fr] md:items-end md:gap-12">
-        <h1 className="display text-[clamp(2.5rem,6.4vw,5rem)]">{title}</h1>
-        <div>
-          <p className="max-w-md text-lg text-muted-foreground">{text}</p>
+    <section className="overflow-hidden">
+      <div className="on-dark relative isolate flex min-h-[min(36rem,80svh)] items-end bg-[#101113] text-white">
+        <HeroVideo />
+        <div
+          aria-hidden
+          className="absolute inset-0 -z-10 bg-linear-to-t from-black/85 to-black/20 md:bg-linear-to-r md:from-black/80 md:to-transparent"
+        />
+        <div className="shell pt-40 pb-16 md:py-16 short:pt-10">
+          <h1 className="display max-w-[11ch] text-[clamp(2.5rem,6.4vw,5rem)]">{title}</h1>
+          <p className="mt-5 max-w-md text-lg">{text}</p>
           <div className="mt-6 flex flex-wrap gap-3">{children}</div>
         </div>
       </div>
