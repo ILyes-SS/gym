@@ -4,7 +4,7 @@ import { ArrowRight } from "lucide-react";
 import { planList, weekdays } from "@/lib/plans";
 import { cn } from "@/lib/utils";
 import { planField } from "./_myComponents/planStyles";
-import PlanPhoto from "./_myComponents/PlanPhoto";
+import PlateDisc from "./_myComponents/PlateDisc";
 import HomeHero from "./_myComponents/HomeHero";
 import { getAccount } from "@/lib/supabase/account";
 
@@ -24,11 +24,11 @@ export default async function Home() {
               planField[plan.slug],
             )}
           >
-            <PlanPhoto
+            <PlateDisc
               slug={plan.slug}
-              className="-z-10 h-52 w-full max-md:mask-b-from-70% transition-transform duration-700 group-hover:scale-[1.03] md:absolute md:inset-0 md:h-full"
+              className="absolute -top-24 -right-24 -z-10 w-64 md:top-1/2 md:-right-[16%] lg:right-[4%] md:w-[min(36rem,46vw)] md:-translate-y-1/2"
             />
-            <div className="shell pt-4 pb-10 md:py-16">
+            <div className="shell pt-36 pb-10 md:py-20">
               <div>
                 <h2 className="display flex items-center gap-3 text-[2.5rem] min-[360px]:text-5xl lg:text-7xl">
                   {plan.name}

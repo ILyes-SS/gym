@@ -29,7 +29,7 @@ export default function Barbell({
         const x = 306 + stack.slice(0, i).reduce((sum, p) => sum + p.width + 3, 0);
         const y = 150 - height / 2;
         return (
-          <g key={i}>
+          <g key={i} className="plate-slot" style={{ animationDelay: `${200 + i * 130}ms` }}>
             <rect
               x={x + 1.5}
               y={y + 1.5}
