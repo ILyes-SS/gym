@@ -123,7 +123,7 @@
 }
 
 .hero {
-  background: radial-gradient(60rem 26rem at 50% 78%, #3a3d42, #17181a 75%);
+  background: linear-gradient(#000 45%, #202226);
 }
 
 /* The home page bar loads itself, heaviest plate first. */

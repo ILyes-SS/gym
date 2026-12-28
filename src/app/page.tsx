@@ -26,9 +26,9 @@ export default async function Home() {
           >
             <PlateDisc
               slug={plan.slug}
-              className="absolute -top-24 -right-24 -z-10 w-64 md:top-1/2 md:-right-[16%] lg:right-[4%] md:w-[min(36rem,46vw)] md:-translate-y-1/2"
+              className="absolute -top-14 -right-14 -z-10 w-80 md:top-1/2 md:-right-[16%] lg:right-[4%] md:w-[min(30rem,46vw)] md:-translate-y-1/2"
             />
-            <div className="shell pt-36 pb-10 md:py-20">
+            <div className="shell pt-68 pb-10 md:py-24">
               <div>
                 <h2 className="display flex items-center gap-3 text-[2.5rem] min-[360px]:text-5xl lg:text-7xl">
                   {plan.name}
