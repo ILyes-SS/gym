@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { isPlan, plans } from "@/lib/plans";
-import { getAccount } from "@/lib/supabase/account";
+import { isPlan, planList, plans } from "@/lib/plans";
 import PlanWeek from "./PlanWeek";
 
 type Props = { params: Promise<{ plan: string }> };
+
+export const generateStaticParams = () => planList.map(({ slug }) => ({ plan: slug }));
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { plan } = await params;
@@ -15,5 +16,5 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function PlanPage({ params }: Props) {
   const { plan } = await params;
   if (!isPlan(plan)) notFound();
-  return <PlanWeek key={plan} slug={plan} account={await getAccount()} />;
+  return <PlanWeek key={plan} slug={plan} />;
 }

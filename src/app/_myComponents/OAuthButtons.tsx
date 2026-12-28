@@ -1,11 +1,13 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
-import { supabase } from "@/lib/supabase/client";
+import { loadSupabase } from "@/lib/supabase/client";
+import { accountsEnabled } from "@/lib/supabase/config";
 import { Github } from "lucide-react";
 
 export default function OAuthButtons() {
   const handleOAuthSignIn = async (provider: "google" | "github") => {
+    const supabase = await loadSupabase();
     await supabase?.auth.signInWithOAuth({
       provider,
       options: {
@@ -19,7 +21,7 @@ export default function OAuthButtons() {
       <Button
         className="cursor-pointer"
         variant={"outline"}
-        disabled={!supabase}
+        disabled={!accountsEnabled}
         onClick={() => handleOAuthSignIn("google")}
       >
         <svg
@@ -37,7 +39,7 @@ export default function OAuthButtons() {
       <Button
         className="cursor-pointer"
         variant={"outline"}
-        disabled={!supabase}
+        disabled={!accountsEnabled}
         onClick={() => handleOAuthSignIn("github")}
       >
         <Github aria-hidden />

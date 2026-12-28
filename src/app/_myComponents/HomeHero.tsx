@@ -2,12 +2,14 @@
 
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { minutes, plans, weekdays, weekFor, isLevel, type Account } from "@/lib/plans";
+import { minutes, plans, weekdays, weekFor, isLevel } from "@/lib/plans";
+import { useAccount } from "@/lib/supabase/useAccount";
 import { finishedThisWeek, useToday, useTraining } from "@/lib/training";
 import Barbell from "./Barbell";
 import HeroVideo from "./HeroVideo";
 
-export default function HomeHero({ account }: { account: Account | null }) {
+export default function HomeHero() {
+  const account = useAccount();
   const training = useTraining();
   const today = useToday();
   const { plan } = training;

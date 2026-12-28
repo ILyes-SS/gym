@@ -16,13 +16,14 @@ import {
   prescribe,
   weekdays,
   weekFor,
-  type Account,
   type PlanSlug,
 } from "@/lib/plans";
+import { useAccount } from "@/lib/supabase/useAccount";
 import { finishedThisWeek, updateTraining, useToday, useTraining } from "@/lib/training";
 import { cn } from "@/lib/utils";
 
-export default function PlanWeek({ slug, account }: { slug: PlanSlug; account: Account | null }) {
+export default function PlanWeek({ slug }: { slug: PlanSlug }) {
+  const account = useAccount();
   const training = useTraining();
   const today = useToday();
   const [picked, setPicked] = useState<number | null>(null);

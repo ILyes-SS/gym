@@ -6,14 +6,13 @@ import { cn } from "@/lib/utils";
 import { planField } from "./_myComponents/planStyles";
 import PlateDisc from "./_myComponents/PlateDisc";
 import HomeHero from "./_myComponents/HomeHero";
-import { getAccount } from "@/lib/supabase/account";
 
 export const metadata: Metadata = { title: { absolute: "Gym: weekly training plans" } };
 
-export default async function Home() {
+export default function Home() {
   return (
     <>
-      <HomeHero account={await getAccount()} />
+      <HomeHero />
       <section id="plans" aria-label="Training plans" className="scroll-mt-16">
         {planList.map((plan) => (
           <Link
