@@ -1,39 +1,35 @@
 "use client";
 
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Check } from "lucide-react";
 import Barbell from "@/app/_myComponents/Barbell";
 import { Button } from "@/components/ui/button";
 import {
   isLevel,
+  isPlan,
   plans,
   prescribe,
   weekdays,
   weekFor,
-  type Account,
   type Exercise,
-  type PlanSlug,
 } from "@/lib/plans";
+import { useAccount } from "@/lib/supabase/useAccount";
 import { sessionKey, updateTraining, useToday, useTraining } from "@/lib/training";
 import { cn } from "@/lib/utils";
 
-export default function Workout({
-  plan,
-  day,
-  account,
-}: {
-  plan: PlanSlug | null;
-  day: number | null;
-  account: Account | null;
-}) {
+export default function Workout() {
+  const params = useSearchParams();
+  const account = useAccount();
   const training = useTraining();
   const today = useToday();
   const [restUntil, setRestUntil] = useState<number | null>(null);
 
   if (today === null) return <div className="shell py-16" aria-busy="true" />;
 
-  const slug = plan ?? training.plan;
+  const plan = params.get("plan");
+  const slug = isPlan(plan) ? plan : training.plan;
   if (!slug) {
     return (
       <Message title="Pick a plan first" text="Your workout for the day comes from the plan you follow.">
@@ -45,7 +41,8 @@ export default function Workout({
   }
 
   const level = training.level ?? (isLevel(account?.level) ? account.level : "beginner");
-  const index = day ?? today;
+  const day = params.get("day") ?? "";
+  const index = /^[0-6]$/.test(day) ? Number(day) : today;
   const session = weekFor(slug, level, account)[index];
 
   if (!session?.exercises.length) {

@@ -6,7 +6,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
   return (
     <div className="grid flex-1 md:grid-cols-2">
       <div className="relative hidden overflow-hidden bg-[#050505] md:block">
-        <Image src="/media/signin.jpg" alt="" fill priority sizes="50vw" className="object-cover brightness-150" />
+        <Image src="/media/signin.jpg" alt="" fill fetchPriority="high" sizes="50vw" className="object-cover brightness-150" />
       </div>
       <div className="flex items-start justify-center px-5 py-10 md:items-center md:py-16">
         <div className="w-full max-w-sm space-y-6">

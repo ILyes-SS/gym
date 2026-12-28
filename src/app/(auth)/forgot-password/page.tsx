@@ -4,7 +4,8 @@ import { useState } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Field, FormMessage } from "@/components/ui/field";
-import { supabase } from "@/lib/supabase/client";
+import { loadSupabase } from "@/lib/supabase/client";
+import { accountsEnabled } from "@/lib/supabase/config";
 
 export default function ForgotPasswordPage() {
   const [email, setEmail] = useState("");
@@ -13,8 +14,9 @@ export default function ForgotPasswordPage() {
 
   const sendLink = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!supabase) return;
     setPending(true);
+    const supabase = await loadSupabase();
+    if (!supabase) return;
     const { error } = await supabase.auth.resetPasswordForEmail(email, {
       redirectTo: `${window.location.origin}/reset-password`,
     });
@@ -43,7 +45,7 @@ export default function ForgotPasswordPage() {
           value={email}
           onChange={(e) => setEmail(e.target.value)}
         />
-        <Button className="w-full cursor-pointer" disabled={pending || !supabase}>
+        <Button className="w-full cursor-pointer" disabled={pending || !accountsEnabled}>
           {pending ? "Sending" : "Send reset link"}
         </Button>
       </form>

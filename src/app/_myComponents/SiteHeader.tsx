@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { supabase } from "@/lib/supabase/client";
+import { loadSupabase, mayBeSignedIn } from "@/lib/supabase/client";
 import { cn } from "@/lib/utils";
 
 const links = [
@@ -16,22 +16,19 @@ export default function SiteHeader() {
   const router = useRouter();
   const [signedIn, setSignedIn] = useState(false);
 
-  // Also finishes the Google and GitHub redirect, which lands on the home page.
-  useEffect(() => {
-    if (!supabase) return;
-    const { data } = supabase.auth.onAuthStateChange((_, session) =>
-      setSignedIn(Boolean(session)),
-    );
-    return () => data.subscription.unsubscribe();
-  }, []);
-
   // Email log-in sets the cookie on the server, so check again after each navigation.
+  // Loading Supabase also finishes the Google and GitHub redirect to the home page.
   useEffect(() => {
-    supabase?.auth.getSession().then(({ data }) => setSignedIn(Boolean(data.session)));
+    if (!mayBeSignedIn()) return setSignedIn(false);
+    loadSupabase()
+      .then((supabase) => supabase?.auth.getSession())
+      .then((result) => setSignedIn(Boolean(result?.data.session)))
+      .catch(() => {});
   }, [pathname]);
 
   const logOut = async () => {
-    await supabase?.auth.signOut();
+    await (await loadSupabase())?.auth.signOut();
+    setSignedIn(false);
     router.push("/login");
     router.refresh();
   };
