@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { Check } from "lucide-react";
+import PlateDisc from "@/app/_myComponents/PlateDisc";
 import { planField } from "@/app/_myComponents/planStyles";
 import { Button } from "@/components/ui/button";
 import {
@@ -38,7 +39,11 @@ export default function PlanWeek({ slug, account }: { slug: PlanSlug; account: A
 
   return (
     <>
-      <section className={planField[slug]}>
+      <section className={cn("relative isolate overflow-hidden", planField[slug])}>
+        <PlateDisc
+          slug={slug}
+          className="absolute -top-20 -right-[8.5rem] -z-10 w-56 max-[359px]:hidden md:top-1/2 md:-right-[16%] lg:right-[4%] md:w-[min(38rem,46vw)] md:-translate-y-1/2"
+        />
         <div className="shell py-8 md:py-12">
           <nav aria-label="Plans" className="-ml-3 flex">
             {planList.map((p) => (
@@ -52,10 +57,10 @@ export default function PlanWeek({ slug, account }: { slug: PlanSlug; account: A
               </Link>
             ))}
           </nav>
-          <h1 className="display mt-6 text-[clamp(3rem,11vw,8rem)]">{plan.name}</h1>
-          <div className="mt-6 grid gap-6 md:grid-cols-2 md:items-end">
+          <h1 className="display mt-6 text-[clamp(3rem,8vw,6rem)]">{plan.name}</h1>
+          <div className="mt-6 space-y-6">
             <p className="max-w-md text-lg">{plan.summary}</p>
-            <fieldset className="md:justify-self-end">
+            <fieldset>
               <legend className="mb-2 font-medium">Your level</legend>
               <div className="flex max-w-md rounded-lg bg-background p-1 text-foreground">
                 {levels.map((l) => (

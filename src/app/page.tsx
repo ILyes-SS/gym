@@ -4,6 +4,7 @@ import { ArrowRight } from "lucide-react";
 import { planList, weekdays } from "@/lib/plans";
 import { cn } from "@/lib/utils";
 import { planField } from "./_myComponents/planStyles";
+import PlateDisc from "./_myComponents/PlateDisc";
 import HomeHero from "./_myComponents/HomeHero";
 import { getAccount } from "@/lib/supabase/account";
 
@@ -19,13 +20,17 @@ export default async function Home() {
             key={plan.slug}
             href={`/training/plan/${plan.slug}`}
             className={cn(
-              "group block focus-visible:outline-4 focus-visible:-outline-offset-8 focus-visible:outline-current",
+              "group relative isolate block overflow-hidden focus-visible:outline-4 focus-visible:-outline-offset-8 focus-visible:outline-current",
               planField[plan.slug],
             )}
           >
-            <div className="shell grid gap-6 py-10 md:grid-cols-[1.25fr_1fr] md:items-end md:gap-10 md:py-14">
+            <PlateDisc
+              slug={plan.slug}
+              className="absolute -top-24 -right-24 -z-10 w-64 md:top-1/2 md:-right-[16%] lg:right-[4%] md:w-[min(36rem,46vw)] md:-translate-y-1/2"
+            />
+            <div className="shell pt-36 pb-10 md:py-20">
               <div>
-                <h2 className="display flex items-center gap-3 text-5xl lg:text-7xl">
+                <h2 className="display flex items-center gap-3 text-[2.5rem] min-[360px]:text-5xl lg:text-7xl">
                   {plan.name}
                   <ArrowRight
                     aria-hidden
@@ -34,14 +39,14 @@ export default async function Home() {
                 </h2>
                 <p className="mt-4 max-w-md text-lg">{plan.summary}</p>
               </div>
-              <ol className="grid grid-cols-7 gap-1.5" aria-label={`${plan.name} week`}>
+              <ol className="mt-8 grid max-w-md grid-cols-7 gap-1.5" aria-label={`${plan.name} week`}>
                 {plan.week.map((day, i) => (
                   <li key={i} className="flex min-w-0 flex-col justify-end gap-2">
                     <span
                       aria-hidden
                       className={cn(
                         "rounded-md border-2 border-current",
-                        day ? "h-20 bg-current md:h-28" : "h-6 opacity-60",
+                        day ? "h-16 bg-current" : "h-5 opacity-60",
                       )}
                     />
                     <span className="text-sm font-medium">

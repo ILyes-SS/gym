@@ -75,18 +75,18 @@ function Hero({
   children: React.ReactNode;
 }) {
   return (
-    <section className="overflow-hidden pt-10 md:pt-16">
+    <section className="hero on-dark overflow-hidden pt-10 text-white md:pt-16">
       <div className="shell grid gap-6 md:grid-cols-[1.3fr_1fr] md:items-end md:gap-12">
         <h1 className="display text-[clamp(2.5rem,6.4vw,5rem)]">{title}</h1>
         <div>
-          <p className="max-w-md text-lg text-muted-foreground">{text}</p>
+          <p className="max-w-md text-lg text-white/80">{text}</p>
           <div className="mt-6 flex flex-wrap gap-3">{children}</div>
         </div>
       </div>
       <Barbell
         loaded={loaded}
         label={label}
-        className="relative left-full my-10 w-[52rem] max-w-none -translate-x-[96%] md:left-1/2 md:my-14 md:w-[108%] md:-translate-x-1/2"
+        className="load-plates relative left-full my-10 w-[52rem] max-w-none -translate-x-[96%] md:left-1/2 md:my-14 md:w-[108%] md:-translate-x-1/2"
       />
     </section>
   );
